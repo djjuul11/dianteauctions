@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import axios from 'axios';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
-import Head from 'next/head';
+import SEO from '../../components/SEO';
 import { useRouter } from 'next/router';
 import React, { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -23,7 +23,7 @@ const validationSchema = Yup.object({
     .required('Required'),
   name: Yup.string()
     .min(4, 'Your username must be more than 4 characters')
-    .max(32, 'Your username Passwords must be less than 32 characters')
+    .max(32, 'Your username must be less than 32 characters')
     .required('Required'),
   password: Yup.string()
     .min(4, 'Passwords must be more than 4 characters')
@@ -47,7 +47,7 @@ const SignUp = () => {
     try {
       const { data } = await axios.post('/api/auth/signup', body);
       setAuth({ isAuthenticated: true, currentUser: data });
-      toast.success('Sucessfully signed up!');
+      toast.success('Successfully signed up!');
       router.push('/');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
@@ -58,16 +58,13 @@ const SignUp = () => {
 
   return (
     <>
-      <Head>
-        <title>Sign Up | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO title="Sign Up" description="Create an AuctionWeb account to list items and place bids." path="/auth/signup" noindex />
       <div className="flex flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md md:w-full">
           <img
             className="mx-auto h-12 w-auto"
             src="/images/small-logo.svg"
-            alt="Workflow"
+            alt="AuctionWeb logo"
           />
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             Sign up for an account
@@ -94,7 +91,7 @@ const SignUp = () => {
                     Email address
                   </label>
                   <Field
-                    type="text"
+                    type="email"
                     name="email"
                     className="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   />
@@ -124,7 +121,7 @@ const SignUp = () => {
                     Password
                   </label>
                   <Field
-                    type="text"
+                    type="password"
                     name="password"
                     className="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   />
@@ -142,7 +139,7 @@ const SignUp = () => {
                     Password Confirm
                   </label>
                   <Field
-                    type="text"
+                    type="password"
                     name="passwordConfirm"
                     className="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   />

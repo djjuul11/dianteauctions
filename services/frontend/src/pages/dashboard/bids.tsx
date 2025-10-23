@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextPageContext } from 'next';
-import Head from 'next/head';
+import SEO from '../../components/SEO';
 import React, { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -20,7 +20,7 @@ const Bids = ({ bidsData }) => {
     try {
       await axios.delete(`/api/bids/${bidId}`);
       setBids(bids.filter((bid) => bid.id !== bidId));
-      toast.success('Sucessfully  deleted bid!');
+      toast.success('Successfully deleted bid!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }
@@ -37,10 +37,12 @@ const Bids = ({ bidsData }) => {
 
   return (
     <>
-      <Head>
-        <title>Bids Dashboard | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO
+        title="Bids Dashboard"
+        description="Track and manage your bids across active auctions."
+        path="/dashboard/bids"
+        noindex
+      />
       <DashboardBreadcrumbs name="Your Bids Dashboard" link="/dashboard/bids" />
       <section className="py-3">
         <h3 className="text-3xl leading-tight font-semibold font-heading">

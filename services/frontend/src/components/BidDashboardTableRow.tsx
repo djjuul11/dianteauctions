@@ -18,7 +18,7 @@ const BidDashboardTableRow = ({ bid, onDelete }) => {
         listingId: bid.listing.id,
         token: id,
       });
-      toast.success('Sucessfully signed in!');
+      toast.success('Successfully signed in!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }

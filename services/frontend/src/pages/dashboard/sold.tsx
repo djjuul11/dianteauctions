@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextPageContext } from 'next';
-import Head from 'next/head';
+import SEO from '../../components/SEO';
 import React, { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -20,7 +20,7 @@ const Sold = ({ listingsData }) => {
     try {
       await axios.delete(`/api/listings/${listingId}`);
       setListings(listings.filter((listing) => listing.id !== listingId));
-      toast.success('Sucessfully deleted listing!');
+      toast.success('Successfully deleted listing!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }
@@ -37,10 +37,12 @@ const Sold = ({ listingsData }) => {
 
   return (
     <>
-      <Head>
-        <title>Sold Listings Dashboard | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO
+        title="Sold Listings Dashboard"
+        description="View all your listings that have sold."
+        path="/dashboard/sold"
+        noindex
+      />
       <DashboardBreadcrumbs
         name="Sold Listings Dashboard"
         link="/dashboard/sold"
