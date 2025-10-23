@@ -9,6 +9,7 @@ import * as Yup from 'yup';
 
 import Error from '../../components/ErrorMessage';
 import SettingsBreadcrumbs from '../../components/SettingsBreadcrumbs';
+import SEO from '../../components/SEO';
 import SettingsTabs from '../../components/SettingsTabs';
 import AppContext from '../../context/app-context';
 
@@ -38,7 +39,7 @@ const Profile = ({ profileData }) => {
     try {
       const { data } = await axios.patch('/api/profile', body);
       setProfile(data);
-      toast.success('Sucessfully signed up!');
+      toast.success('Successfully updated profile!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }
@@ -59,13 +60,19 @@ const Profile = ({ profileData }) => {
     return (
       <Error
         error="Error 404"
-        message="We couldnt fetch your profile information. Please try again."
+        message="We couldn't fetch your profile information. Please try again."
       />
     );
   }
 
   return (
     <>
+      <SEO
+        title="Profile Settings"
+        description="Manage your public profile information such as name and bio."
+        path="/settings/profile"
+        noindex
+      />
       <SettingsBreadcrumbs link="/settings/profile" name="Profile Settings" />
       <section className="py-3">
         <h3 className="text-3xl leading-tight font-semibold font-heading">
@@ -109,7 +116,7 @@ const Profile = ({ profileData }) => {
                       </span>
                       <p className="ml-5  text-sm text-gray-500">
                         This site uses gravatar for user profile pictures.
-                        Change your gravatar here.
+                        Change your Gravatar here.
                       </p>
                     </div>
                   </div>

@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import axios from 'axios';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
-import Head from 'next/head';
+import SEO from '../components/SEO';
 import Router from 'next/router';
 import React, { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -57,7 +57,7 @@ const Sell = () => {
       const formData = new FormData();
       Object.keys(body).forEach((key) => formData.append(key, body[key]));
       const { data } = await axios.post('/api/listings', formData);
-      toast.success('Sucessfully listed item for sale!');
+      toast.success('Successfully listed item for sale!');
       Router.push(`/listings/${data.slug}`);
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
@@ -77,10 +77,11 @@ const Sell = () => {
 
   return (
     <>
-      <Head>
-        <title>Sell an Item | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO
+        title="Sell an Item"
+        description="Create a new auction listing. Upload images, set a start price, and choose an end date."
+        path="/sell"
+      />
       <Breadcrumbs>
         <Breadcrumb link="/" name="home" />
         <Breadcrumb link="/sell" name="Sell an Item" />
@@ -176,8 +177,8 @@ const Sell = () => {
                       Start Price
                     </label>
                     <div className="mt-1 sm:mt-0 sm:col-span-2">
-                      <Field
-                        type="text"
+                    <Field
+                      type="number"
                         name="price"
                         className="block max-w-lg w-full shadow-sm focus:ring-indigo-500 focus:border-indigo-500  sm:max-w-4xl sm:text-sm border-gray-300 rounded-md"
                       />

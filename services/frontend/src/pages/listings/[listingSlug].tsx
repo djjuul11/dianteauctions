@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import axios from 'axios';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import { NextPageContext } from 'next';
-import Head from 'next/head';
+import SEO from '../../components/SEO';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -114,7 +114,7 @@ const Listing = ({ listingData }) => {
       await axios.post(`/api/bids/${listing.id}`, {
         amount: body.amount * 100,
       });
-      toast.success('Sucessfully placed bid!');
+      toast.success('Successfully placed bid!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }
@@ -144,10 +144,13 @@ const Listing = ({ listingData }) => {
 
   return (
     <>
-      <Head>
-        <title>{listing.title} | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO
+        title={listing.title}
+        description={listing.description}
+        image={listing.largeImage}
+        path={`/listings/${listing.slug}`}
+        ogType="product"
+      />
       <Breadcrumbs>
         <Breadcrumb link="/" name="Home" />
         <Breadcrumb link="/listings" name="Browse Listings" />

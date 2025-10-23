@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import Head from 'next/head';
+import SEO from '../../components/SEO';
 import React from 'react';
 import xw from 'xwind/macro';
 
@@ -18,22 +18,27 @@ const StyledListings = styled.div(xw`
 const Listings = ({ listings, search }) => {
   return (
     <>
-      <Head>
-        <title> Browsing Listings | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO
+        title="Browse Listings"
+        description={
+          !search
+            ? 'Explore all active auctions. Filter and discover items across categories.'
+            : `Search results for "${search}" — discover active auctions matching your query.`
+        }
+        path="/listings"
+      />
       <Breadcrumbs>
         <Breadcrumb link="/" name="Home" />
         <Breadcrumb link="/listings" name="Browse Listings" />
       </Breadcrumbs>
       <section className="pt-3 mb-3">
         <h3 className="text-3xl leading-tight font-semibold font-heading">
-          Showing {!search ? 'all listings' : `results for "${search}"`}
+          {!search ? 'All Listings' : `Results for "${search}"`}
         </h3>
-        <p className="mt-1 max-w-2xl text-l text-gray-500">
+        <p className="mt-1 max-w-2xl text-l text-gray-600">
           {listings.length
-            ? `Showing ${listings.length} results of ${listings.length}`
-            : `Found no results`}
+            ? `Showing ${listings.length} ${listings.length === 1 ? 'result' : 'results'}`
+            : 'No listings matched your search.'}
         </p>
       </section>
       <StyledListings>

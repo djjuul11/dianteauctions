@@ -1,13 +1,10 @@
-import Head from 'next/head';
+import SEO from './SEO';
 import React from 'react';
 
 const ErrorMessage = ({ error, message }) => {
   return (
     <>
-      <Head>
-        <title>{error} | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO title={error} description={message} noindex path={typeof window !== 'undefined' ? window.location.pathname : undefined} />
       <section className="py-3">
         <div className="container px-4 mx-auto text-center">
           <img

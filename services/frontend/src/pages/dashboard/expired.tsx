@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { NextPageContext } from 'next';
-import Head from 'next/head';
+import SEO from '../../components/SEO';
 import React, { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -20,7 +20,7 @@ const Expired = ({ listingsData }) => {
     try {
       await axios.delete(`/api/listings/${listingId}`);
       setListings(listings.filter((listing) => listing.id !== listingId));
-      toast.success('Sucessfully deleted listing!');
+      toast.success('Successfully deleted listing!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }
@@ -37,10 +37,12 @@ const Expired = ({ listingsData }) => {
 
   return (
     <>
-      <Head>
-        <title>Expired Listings Dashboard | auctionweb.site</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-      </Head>
+      <SEO
+        title="Expired Listings Dashboard"
+        description="Review your auctions that have expired."
+        path="/dashboard/expired"
+        noindex
+      />
       <DashboardBreadcrumbs
         name="Expired Listings Dashboard"
         link="/dashboard/expired"

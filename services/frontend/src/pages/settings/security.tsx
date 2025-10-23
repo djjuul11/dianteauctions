@@ -8,6 +8,7 @@ import * as Yup from 'yup';
 
 import Error from '../../components/ErrorMessage';
 import SettingsBreadcrumbs from '../../components/SettingsBreadcrumbs';
+import SEO from '../../components/SEO';
 import SettingsTabs from '../../components/SettingsTabs';
 import AppContext from '../../context/app-context';
 
@@ -45,7 +46,7 @@ const Security = () => {
 
     try {
       await axios.post('/api/auth/update-password', body);
-      toast.success('Sucessfully updated password!');
+      toast.success('Successfully updated password!');
     } catch (err) {
       err.response.data.errors.forEach((err) => toast.error(err.message));
     }
@@ -64,6 +65,12 @@ const Security = () => {
 
   return (
     <>
+      <SEO
+        title="Security Settings"
+        description="Update your password and manage your account security."
+        path="/settings/security"
+        noindex
+      />
       <SettingsBreadcrumbs
         link="/settings/security"
         name="Security and Privacy Settings"
