@@ -40,6 +40,7 @@ const Bids = ({ bidsData }) => {
       <Head>
         <title>Bids Dashboard | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta name="robots" content="noindex,nofollow" />
       </Head>
       <DashboardBreadcrumbs name="Your Bids Dashboard" link="/dashboard/bids" />
       <section className="py-3">

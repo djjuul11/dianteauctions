@@ -40,6 +40,7 @@ const Expired = ({ listingsData }) => {
       <Head>
         <title>Expired Listings Dashboard | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta name="robots" content="noindex,nofollow" />
       </Head>
       <DashboardBreadcrumbs
         name="Expired Listings Dashboard"
@@ -96,12 +97,13 @@ const Expired = ({ listingsData }) => {
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {listings.map((listing) => {
+                    {listings.map((listing) => (
                       <ListingDashboardTableRow
+                        key={listing.id}
                         listing={listing}
                         onDelete={() => onDelete(listing.id)}
-                      />;
-                    })}
+                      />
+                    ))}
                     {!listings.length && (
                       <p className="m-4 max-w-2xl text-l">
                         You have no expired listings.

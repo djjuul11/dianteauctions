@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import Head from 'next/head';
 
 const Dashboard = () => {
   const router = useRouter();
@@ -8,7 +9,14 @@ const Dashboard = () => {
     router.push('/dashboard/listings');
   }
 
-  return <h1>Redirecting..</h1>;
+  return (
+    <>
+      <Head>
+        <meta name="robots" content="noindex,nofollow" />
+      </Head>
+      <h1>Redirecting..</h1>
+    </>
+  );
 };
 
 export default Dashboard;

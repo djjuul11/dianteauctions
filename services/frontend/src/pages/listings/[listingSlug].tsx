@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import io from 'socket.io-client';
 import xw from 'xwind/macro';
 import * as Yup from 'yup';
+import Image from 'next/image';
 
 import Breadcrumb from '../../components/Breadcrumb';
 import Breadcrumbs from '../../components/Breadcrumbs';
@@ -65,10 +66,8 @@ const StyledImgContainer = styled.div(xw`
 	px-8
 `);
 
-const StyledImg = styled.img(xw`
-	mb-4 
-	rounded 
-	shadow
+const StyledImgWrapper = styled.div(xw`
+    mb-4
 `);
 
 const StyledErrorMessage = styled.div(xw`
@@ -147,6 +146,66 @@ const Listing = ({ listingData }) => {
       <Head>
         <title>{listing.title} | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta name="description" content={listing.description?.slice(0, 155)} />
+        <link rel="canonical" href={`https://auctionweb.site/listings/${listing.slug}`} />
+        <meta property="og:type" content="product" />
+        <meta property="og:title" content={`${listing.title} | auctionweb.site`} />
+        <meta property="og:description" content={listing.description?.slice(0, 200)} />
+        <meta property="og:image" content={listing.largeImage} />
+        <meta property="og:url" content={`https://auctionweb.site/listings/${listing.slug}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Product',
+              name: listing.title,
+              description: listing.description,
+              image: [listing.largeImage],
+              offers: {
+                '@type': 'Offer',
+                priceCurrency: 'USD',
+                price: (listing.currentPrice / 100).toFixed(2),
+                availability: 'https://schema.org/InStock',
+                url: `https://auctionweb.site/listings/${listing.slug}`,
+              },
+              aggregateRating: undefined,
+              brand: 'auctionweb.site',
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Home',
+                  item: 'https://auctionweb.site/',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Browse Listings',
+                  item: 'https://auctionweb.site/listings',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: listing.title,
+                  item: `https://auctionweb.site/listings/${listing.slug}`,
+                },
+              ],
+            }),
+          }}
+        />
       </Head>
       <Breadcrumbs>
         <Breadcrumb link="/" name="Home" />
@@ -219,7 +278,17 @@ const Listing = ({ listingData }) => {
           </Formik>
         </StyledTextContent>
         <StyledImgContainer>
-          <StyledImg src={listing.largeImage} alt="Product Image" />
+          <StyledImgWrapper>
+            <Image
+              src={listing.largeImage}
+              alt={listing.title}
+              width={1280}
+              height={1280}
+              layout="responsive"
+              objectFit="contain"
+              priority
+            />
+          </StyledImgWrapper>
         </StyledImgContainer>
       </StyledListing>
     </>
