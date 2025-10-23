@@ -21,6 +21,36 @@ const Listings = ({ listings, search }) => {
       <Head>
         <title> Browsing Listings | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta
+          name="description"
+          content={
+            !search
+              ? 'Browse all live jewelry auctions on auctionweb.site.'
+              : `Search results for "${search}" on auctionweb.site. Find live jewelry auctions.`
+          }
+        />
+        <link
+          rel="canonical"
+          href={`https://auctionweb.site/listings${search ? `?search=${encodeURIComponent(
+            search
+          )}` : ''}`}
+        />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'ItemList',
+              itemListElement: (listings || []).map((l, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                url: `https://auctionweb.site/listings/${l.slug}`,
+                name: l.title,
+              })),
+            }),
+          }}
+        />
       </Head>
       <Breadcrumbs>
         <Breadcrumb link="/" name="Home" />

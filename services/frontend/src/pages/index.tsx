@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import React from 'react';
+import Image from 'next/image';
 
 const Home = () => {
   return (
@@ -8,6 +9,41 @@ const Home = () => {
       <Head>
         <title>Home | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta
+          name="description"
+          content="Bid on fine jewelry auctions. Sell your jewelry with secure payments and real-time bidding."
+        />
+        <link rel="canonical" href="https://auctionweb.site/" />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              url: 'https://auctionweb.site/',
+              potentialAction: {
+                '@type': 'SearchAction',
+                target: 'https://auctionweb.site/listings?search={search_term_string}',
+                'query-input': 'required name=search_term_string',
+              },
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'auctionweb.site',
+              url: 'https://auctionweb.site/',
+              logo: 'https://auctionweb.site/images/large-logo.svg',
+              sameAs: [],
+            }),
+          }}
+        />
       </Head>
       <section className="xl:bg-contain bg-top bg-no-repeat">
         <div className="flex flex-wrap items-center -mx-3">
@@ -44,10 +80,14 @@ const Home = () => {
           </div>
           <div className="w-full lg:w-1/2 px-3 lg:bg-blueGray-50 mb-12 lg:mb-0">
             <div className="flex items-center justify-center">
-              <img
+              <Image
                 className="lg:max-w-lg"
                 src="https://shuffle.dev/metis-assets/illustrations/working-from-airport.png"
-                alt=""
+                alt="Auction site illustration"
+                width={800}
+                height={600}
+                layout="intrinsic"
+                priority
               />
             </div>
           </div>

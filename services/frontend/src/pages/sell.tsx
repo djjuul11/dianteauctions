@@ -80,6 +80,7 @@ const Sell = () => {
       <Head>
         <title>Sell an Item | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Breadcrumbs>
         <Breadcrumb link="/" name="home" />

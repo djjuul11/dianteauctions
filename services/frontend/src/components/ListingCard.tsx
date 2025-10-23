@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import Link from 'next/link';
 import React from 'react';
 import xw from 'xwind/macro';
+import Image from 'next/image';
 
 import { centsToDollars } from '../utils/cents-to-dollars';
 import Countdown from './Countdown';
@@ -32,17 +33,18 @@ const TextWrapper = styled.div(xw`
 	p-3
 `);
 
-const StyledText = styled.a(xw`
-	text-indigo-600 
-	hover:underline
+const StyledTitleLink = styled.a(xw`
+    text-indigo-600
+    hover:underline
+    block
 `);
 
 const StyledPrice = styled.p(xw`
 	text-xl
 `);
 
-const StyledImg = styled.img(xw`
-	w-full	
+const StyledImgWrapper = styled.div(xw`
+    w-full
 `);
 
 const ListingCard = ({ name, price, slug, smallImage, expiresAt }: IProps) => {
@@ -50,11 +52,16 @@ const ListingCard = ({ name, price, slug, smallImage, expiresAt }: IProps) => {
     <StyledListingCard>
       <Link href={slug}>
         <StyledCardContent>
-          <StyledImg src={smallImage} alt={name} />
+          <StyledImgWrapper>
+            <Image src={smallImage} alt={name} width={225} height={225} layout="responsive" objectFit="cover" />
+          </StyledImgWrapper>
           <TextWrapper>
-            <StyledText>
-              <Countdown expiresAt={expiresAt} />
-            </StyledText>
+            <Link href={slug}>
+              <StyledTitleLink>
+                {name}
+              </StyledTitleLink>
+            </Link>
+            <Countdown expiresAt={expiresAt} />
             <StyledPrice>{centsToDollars(price)}</StyledPrice>
           </TextWrapper>
         </StyledCardContent>

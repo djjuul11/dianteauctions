@@ -61,6 +61,7 @@ const SignUp = () => {
       <Head>
         <title>Sign Up | auctionweb.site</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta name="robots" content="noindex,nofollow" />
       </Head>
       <div className="flex flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md md:w-full">

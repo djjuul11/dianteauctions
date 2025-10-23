@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import axios from 'axios';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import React, { useContext, useState } from 'react';
+import Head from 'next/head';
 import { toast } from 'react-toastify';
 import xw from 'xwind/macro';
 import * as Yup from 'yup';
@@ -64,6 +65,9 @@ const Security = () => {
 
   return (
     <>
+      <Head>
+        <meta name="robots" content="noindex,nofollow" />
+      </Head>
       <SettingsBreadcrumbs
         link="/settings/security"
         name="Security and Privacy Settings"
